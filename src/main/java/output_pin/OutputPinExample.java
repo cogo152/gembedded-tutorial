@@ -29,7 +29,6 @@ public class OutputPinExample {
                 writer.write(PinLevel.PINLEVEL_LOW);
                 Thread.sleep(100);
             }
-
         } catch (DeviceIOException throwable) {
             throwable.printStackTrace();
         } finally {
