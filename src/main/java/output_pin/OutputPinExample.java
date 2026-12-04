@@ -1,9 +1,8 @@
 package output_pin;
 
-
 import com.comert.gembedded.api.ApplicationContextFactory;
 import com.comert.gembedded.api.device.DeviceContext;
-import com.comert.gembedded.api.device.Pin;
+import com.comert.gembedded.api.device.DeviceIOException;
 import com.comert.gembedded.api.device.gpio.*;
 
 public class OutputPinExample {
@@ -11,6 +10,7 @@ public class OutputPinExample {
     public static void run() throws InterruptedException {
 
         DeviceContext deviceContext = ApplicationContextFactory.getDeviceContextInstance();
+
         try {
             deviceContext.setupDevice();
 
@@ -20,19 +20,18 @@ public class OutputPinExample {
                     OutputPinConfigurator
                             .getBuilder()
                             .pin(outputPin)
-                            .build()
-            );
+                            .initialPinLevel(PinLevel.PINLEVEL_LOW)
+                            .build());
 
-            for(int i=0; i<5;i++){
-                writer.setHigh();
+            for (int i = 0; i < 5; i++) {
+                writer.write(PinLevel.PINLEVEL_HIGH);
                 Thread.sleep(50);
-                writer.setLow();
+                writer.write(PinLevel.PINLEVEL_LOW);
                 Thread.sleep(50);
             }
 
-        } catch (Throwable throwable) {
+        } catch (DeviceIOException throwable) {
             throwable.printStackTrace();
-            throw throwable;
         } finally {
             deviceContext.shutdownDevice();
         }
