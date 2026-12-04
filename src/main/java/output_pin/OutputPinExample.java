@@ -25,9 +25,9 @@ public class OutputPinExample {
 
             for (int i = 0; i < 5; i++) {
                 writer.write(PinLevel.PINLEVEL_HIGH);
-                Thread.sleep(50);
+                Thread.sleep(100);
                 writer.write(PinLevel.PINLEVEL_LOW);
-                Thread.sleep(50);
+                Thread.sleep(100);
             }
 
         } catch (DeviceIOException throwable) {
