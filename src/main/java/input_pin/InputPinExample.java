@@ -2,7 +2,6 @@ package input_pin;
 
 import com.comert.gembedded.api.ApplicationContextFactory;
 import com.comert.gembedded.api.device.DeviceContext;
-import com.comert.gembedded.api.device.DeviceIOException;
 import com.comert.gembedded.api.device.gpio.*;
 
 public class InputPinExample {
@@ -10,11 +9,14 @@ public class InputPinExample {
     public static void run() throws InterruptedException {
 
         DeviceContext deviceContext = ApplicationContextFactory.getDeviceContextInstance();
+
         try {
             deviceContext.setupDevice();
 
-            final var outputPin = Pin.PIN_20;
-            final var inputPin = Pin.PIN_21;
+            System.out.println(deviceContext.getDeviceName());
+
+            final var outputPin = Pin.GPIO_21;
+            final var inputPin = Pin.GPIO_20;
 
             GPIOFactory gpioFactory = deviceContext.getGPIOFactoryInstance();
 
@@ -22,21 +24,31 @@ public class InputPinExample {
                     OutputPinConfigurator
                             .getBuilder()
                             .pin(outputPin)
-                            .initialPinLevel(PinLevel.PINLEVEL_LOW)
+                            .initialPinLevel(PinLevel.LOW)
                             .build());
+
             InputPin reader = gpioFactory.createInputPin(
                     InputPinConfigurator
                             .getBuilder()
                             .pin(inputPin)
-                            .pinPullUpDown(PinPullUpDown.PINPULLUPDOWN_NONE)
+                            .pinPullUpDown(PinPullUpDown.NONE)
                             .build());
 
-            writer.write(PinLevel.PINLEVEL_HIGH);
-            System.out.println(reader.read().getText());
-            Thread.sleep(1000);
-            writer.write(PinLevel.PINLEVEL_LOW);
-            System.out.println(reader.read().getText());
-        } catch (DeviceIOException throwable) {
+            writer.open();
+            reader.open();
+
+            for (int i = 0; i < 10; i++) {
+                writer.setPin();
+                System.out.println(reader.readPin().getText());
+                Thread.sleep(500);
+                writer.clearPin();
+                System.out.println(reader.readPin().getText());
+                Thread.sleep(500);
+            }
+
+            reader.close();
+            writer.close();
+        } catch (Exception throwable) {
             throwable.printStackTrace();
         } finally {
             deviceContext.shutdownDevice();

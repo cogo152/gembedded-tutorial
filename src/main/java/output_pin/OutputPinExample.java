@@ -2,7 +2,6 @@ package output_pin;
 
 import com.comert.gembedded.api.ApplicationContextFactory;
 import com.comert.gembedded.api.device.DeviceContext;
-import com.comert.gembedded.api.device.DeviceIOException;
 import com.comert.gembedded.api.device.gpio.*;
 
 public class OutputPinExample {
@@ -14,22 +13,30 @@ public class OutputPinExample {
         try {
             deviceContext.setupDevice();
 
-            final var outputPin = Pin.PIN_21;
+            System.out.println(deviceContext.getDeviceName());
+
+            final var outputPin = Pin.GPIO_21;
+
             GPIOFactory gpioFactory = deviceContext.getGPIOFactoryInstance();
+
             OutputPin writer = gpioFactory.createOutputPin(
                     OutputPinConfigurator
                             .getBuilder()
                             .pin(outputPin)
-                            .initialPinLevel(PinLevel.PINLEVEL_LOW)
+                            .initialPinLevel(PinLevel.LOW)
                             .build());
 
-            for (int i = 0; i < 5; i++) {
-                writer.write(PinLevel.PINLEVEL_HIGH);
-                Thread.sleep(100);
-                writer.write(PinLevel.PINLEVEL_LOW);
-                Thread.sleep(100);
+            writer.open();
+
+            for (int i = 0; i < 10; i++) {
+                writer.setPin();
+                Thread.sleep(500);
+                writer.clearPin();
+                Thread.sleep(500);
             }
-        } catch (DeviceIOException throwable) {
+
+            writer.close();
+        } catch (Exception throwable) {
             throwable.printStackTrace();
         } finally {
             deviceContext.shutdownDevice();

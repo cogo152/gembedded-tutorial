@@ -1,8 +1,6 @@
 package listener_pin;
 
 import com.comert.gembedded.api.ApplicationContextFactory;
-import com.comert.gembedded.api.device.DeviceContext;
-import com.comert.gembedded.api.device.DeviceIOException;
 import com.comert.gembedded.api.device.gpio.*;
 
 class CallBack implements ListenerCallBack {
@@ -73,8 +71,10 @@ public class ListenerPinExample {
         try {
             deviceContext.setupDevice();
 
-            final var triggerPin = Pin.PIN_20;
-            final var listenerPin = Pin.PIN_21;
+            System.out.println(deviceContext.getDeviceName());
+
+            final var triggerPin = Pin.GPIO_21;
+            final var listenerPin = Pin.GPIO_20;
             final var callBack = new CallBack();
 
             final var timeout = 100;
@@ -85,81 +85,60 @@ public class ListenerPinExample {
                     OutputPinConfigurator
                             .getBuilder()
                             .pin(triggerPin)
-                            .initialPinLevel(PinLevel.PINLEVEL_LOW)
+                            .initialPinLevel(PinLevel.LOW)
                             .build());
 
             final var listener = gpioFactory.createListenerPin(
                     ListenerPinConfigurator
                             .getBuilder()
                             .pin(listenerPin)
-                            .pinPullUpDown(PinPullUpDown.PINPULLUPDOWN_NONE)
-                            .pinEvent(PinEvent.PINEVENT_BOTH_EDGES)
+                            .pinPullUpDown(PinPullUpDown.NONE)
+                            .pinEvent(PinEvent.BOTH_EDGES)
                             .callBack(callBack)
                             .build());
 
             trigger.open();
             listener.open();
 
-            System.out.println();
-            System.out.println("***STARTED***");
+            for (int i = 0; i < 10; i++) {
+                System.out.println("***RISING***");
 
-            // Rising edge test
-            System.out.println();
-            System.out.println("***TRIG RISING***");
+                trigger.setPin();
+                listener.readPinEvent(timeout);
 
-            trigger.write(PinLevel.PINLEVEL_HIGH);
-            listener.waitForEvent(timeout);
+                System.out.println("Is rising occurred : " + callBack.isRisingOccurred());
+                System.out.println("Is falling occurred : " + callBack.isFallingOccurred());
+                System.out.println("Is timeout occurred : " + callBack.isTimeoutOccurred());
+                System.out.println("Timestamp : " + callBack.getTimeStamp());
+                System.out.println("SequenceNumber : " + callBack.getSequenceNumber());
 
-            System.out.println(
-                    "Is rising occurred : " + callBack.isRisingOccurred()
-                            + ", Timestamp : " + callBack.getTimeStamp()
-                            + ", SequenceNumber : " + callBack.getSequenceNumber());
+                System.out.println("***FALLING***");
 
-            System.out.println(
-                    "Is falling occurred : " + callBack.isFallingOccurred());
+                trigger.clearPin();
+                listener.readPinEvent(timeout);
 
-            System.out.println(
-                    "Is timeout occurred : " + callBack.isTimeoutOccurred());
+                System.out.println("Is rising occurred : " + callBack.isRisingOccurred());
+                System.out.println("Is falling occurred : " + callBack.isFallingOccurred());
+                System.out.println("Is timeout occurred : " + callBack.isTimeoutOccurred());
+                System.out.println("Timestamp : " + callBack.getTimeStamp());
+                System.out.println("SequenceNumber : " + callBack.getSequenceNumber());
 
-            // Falling edge test
-            System.out.println();
-            System.out.println("***TRIG FALLING***");
+                System.out.println("***TIMEOUT***");
 
-            trigger.write(PinLevel.PINLEVEL_LOW);
-            listener.waitForEvent(timeout);
+                listener.readPinEvent(timeout);
 
-            System.out.println(
-                    "Is falling occurred : " + callBack.isFallingOccurred()
-                            + ", Timestamp : " + callBack.getTimeStamp()
-                            + ", SequenceNumber : " + callBack.getSequenceNumber());
+                System.out.println("Is rising occurred : " + callBack.isRisingOccurred());
+                System.out.println("Is falling occurred : " + callBack.isFallingOccurred());
+                System.out.println("Is timeout occurred : " + callBack.isTimeoutOccurred());
+                System.out.println("Timestamp : " + callBack.getTimeStamp());
+                System.out.println("SequenceNumber : " + callBack.getSequenceNumber());
 
-            System.out.println(
-                    "Is rising occurred : " + callBack.isRisingOccurred());
-
-            System.out.println(
-                    "Is timeout occurred : " + callBack.isTimeoutOccurred());
-
-            // Timeout test
-            System.out.println();
-            System.out.println("***TIMEOUT***");
-
-            listener.waitForEvent(timeout);
-
-            System.out.println(
-                    "Is timeout occurred : " + callBack.isTimeoutOccurred());
-
-            System.out.println(
-                    "Is rising occurred : " + callBack.isRisingOccurred());
-
-            System.out.println(
-                    "Is falling occurred : " + callBack.isFallingOccurred());
+                System.out.println();
+                Thread.sleep(500);
+            }
 
             trigger.close();
             listener.close();
-
-            System.out.println();
-            System.out.println("***STOPPED***");
-
         } catch (Exception throwable) {
             throwable.printStackTrace();
         } finally {
