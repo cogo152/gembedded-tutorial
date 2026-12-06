@@ -3,10 +3,9 @@ package tutorial;
 import output_pin.OutputPinExample;
 import input_pin.InputPinExample;
 import listener_pin.ListenerPinExample;
+import pwm.PWMPinExample;
 
 //import i2c.I2CExample;
-
-//import pwm.PWMPinExample;
 
 public class Tutorial {
 
@@ -15,8 +14,7 @@ public class Tutorial {
         // OutputPinExample.run();
         // InputPinExample.run();
         // ListenerPinExample.run();
-
-        // PWMPinExample.run();
+        PWMPinExample.run();
 
         // I2CExample.run();
 
