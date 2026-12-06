@@ -19,13 +19,36 @@ public class I2CExample {
 
             lcd1602.open();
 
-            lcd1602.display("Akin", 1);
-            lcd1602.display("Comert", 2);
-            Thread.sleep(5000);
-
-            lcd1602.display("Seni", 1);
-            lcd1602.display("Seviyorum", 2);
-            Thread.sleep(5000);
+            for (int i = 0; i < 5; i++) {
+                lcd1602.display("Akin Comert", 1);
+                Thread.sleep(1000);
+                lcd1602.display("           ", 1);
+                Thread.sleep(1000);
+                lcd1602.display("Akin Comert", 1);
+                Thread.sleep(1000);
+                lcd1602.display("kin Comert ", 1);
+                Thread.sleep(100);
+                lcd1602.display("in Comert  ", 1);
+                Thread.sleep(100);
+                lcd1602.display("n Comert   ", 1);
+                Thread.sleep(100);
+                lcd1602.display(" Comert    ", 1);
+                Thread.sleep(100);
+                lcd1602.display("Comert     ", 1);
+                Thread.sleep(100);
+                lcd1602.display("omert      ", 1);
+                Thread.sleep(100);
+                lcd1602.display("mert       ", 1);
+                Thread.sleep(100);
+                lcd1602.display("ert        ", 1);
+                Thread.sleep(100);
+                lcd1602.display("rt         ", 1);
+                Thread.sleep(100);
+                lcd1602.display("t          ", 1);
+                Thread.sleep(100);
+                lcd1602.display("           ", 1);
+                Thread.sleep(100);
+            }
 
             lcd1602.close();
         } catch (Exception throwable) {
