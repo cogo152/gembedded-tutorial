@@ -1,56 +1,38 @@
-// package i2c;
+package i2c;
 
-// import com.comert.gembedded.api.ApplicationContextFactory;
-// import com.comert.gembedded.api.device.DeviceContext;
-// import com.comert.gembedded.api.device.DeviceIOException;
-// import com.comert.gembedded.api.device.Pin;
-// import com.comert.gembedded.api.device.i2c.I2CBus;
-// import com.comert.gembedded.api.device.i2c.I2CMaster;
-// import com.comert.gembedded.api.device.i2c.I2CMasterConfigurator;
-// import com.comert.gembedded.api.device.i2c.I2CMasterFactory;
+import com.comert.gembedded.api.ApplicationContextFactory;
+import com.comert.gembedded.api.device.DeviceContext;
+import com.comert.gembedded.api.device.gpio.Pin;
+import com.comert.gembedded.device.component.LCD1602;
 
-// public class I2CExample {
+public class I2CExample {
 
-//     public static void run() throws InterruptedException {
+    public static void run() throws InterruptedException {
 
-//         DeviceContext deviceContext = ApplicationContextFactory.getDeviceContextInstance();
-//         try {
-//             deviceContext.setupDevice();
+        DeviceContext deviceContext = ApplicationContextFactory.getDeviceContextInstance();
+        try {
+            deviceContext.setupDevice();
 
-//             final byte ADCSlave = (byte) 0x4b;
-//             final byte ADCSlaveChannel0 = (byte) 0b10000000;
+            System.out.println(deviceContext.getDeviceName());
 
-//             byte[] dataToSend = new byte[1];
-//             int[] dataToReceive = new int[1];
+            LCD1602 lcd1602 = new LCD1602((byte) 0x27, Pin.GPIO_2, Pin.GPIO_3);
 
-//             dataToSend[0] = ADCSlaveChannel0;
+            lcd1602.open();
 
-//             I2CMasterFactory i2CMasterFactory = deviceContext.getI2CMasterFactoryInstance();
-//             I2CMaster master = i2CMasterFactory.createI2CMaster(
-//                     I2CMasterConfigurator
-//                             .getBuilder()
-//                             .bus(I2CBus.BUS_1)
-//                             .busClockInHertz(3400000)
-//                             .slaveWaitClockTimeout(0x0040)
-//                             .sdaPin(Pin.PIN_2)
-//                             .sclPin(Pin.PIN_3, 0x0030, 0x0030)
-//                             .build());
+            lcd1602.display("Akin", 1);
+            lcd1602.display("Cömert", 2);
+            Thread.sleep(5000);
 
-//             for (int i = 0; i < 5; i++) {
-//                 try {
-//                     master.sendAndReceiveDataWithException(ADCSlave, dataToSend, dataToReceive);
-//                     System.out.println(dataToReceive[0]);
-//                 } catch (DeviceIOException deviceIOException) {
-//                     System.out.println(deviceIOException.getMessage());
-//                 }
-//             }
+            lcd1602.display("Seni", 1);
+            lcd1602.display("Seviyorum", 2);
+            Thread.sleep(5000);
 
-//         } catch (Throwable throwable) {
-//             throwable.printStackTrace();
-//             throw throwable;
-//         } finally {
-//             deviceContext.shutdownDevice();
-//         }
+            lcd1602.close();
+        } catch (Exception throwable) {
+            throwable.printStackTrace();
+        } finally {
+            deviceContext.shutdownDevice();
+        }
 
-//     }
-// }
+    }
+}
