@@ -20,7 +20,7 @@ public class I2CExample {
             lcd1602.open();
 
             lcd1602.display("Akin", 1);
-            lcd1602.display("Cömert", 2);
+            lcd1602.display("Comert", 2);
             Thread.sleep(5000);
 
             lcd1602.display("Seni", 1);
