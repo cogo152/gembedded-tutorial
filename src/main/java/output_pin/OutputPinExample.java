@@ -1,7 +1,7 @@
 package output_pin;
 
+import com.comert.gembedded.api.ApplicationContextException;
 import com.comert.gembedded.api.ApplicationContextFactory;
-import com.comert.gembedded.api.ApplicationException;
 import com.comert.gembedded.api.device.DeviceContext;
 import com.comert.gembedded.api.device.gpio.*;
 
@@ -38,7 +38,7 @@ public class OutputPinExample {
             }
 
             // deviceContext.shutDown();
-        } catch (ApplicationException e) {
+        } catch (ApplicationContextException e) {
             e.printStackTrace();
         }
     }
