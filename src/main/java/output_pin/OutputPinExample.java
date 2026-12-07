@@ -1,17 +1,16 @@
 package output_pin;
 
 import com.comert.gembedded.api.ApplicationContextFactory;
+import com.comert.gembedded.api.ApplicationException;
 import com.comert.gembedded.api.device.DeviceContext;
 import com.comert.gembedded.api.device.gpio.*;
 
 public class OutputPinExample {
 
     public static void run() throws InterruptedException {
+        try (DeviceContext deviceContext = ApplicationContextFactory.getDeviceContextInstance()) {
 
-        DeviceContext deviceContext = ApplicationContextFactory.getDeviceContextInstance();
-
-        try {
-            deviceContext.setupDevice();
+            deviceContext.setUp();
 
             System.out.println(deviceContext.getDeviceName());
 
@@ -19,27 +18,28 @@ public class OutputPinExample {
 
             GPIOFactory gpioFactory = deviceContext.getGPIOFactoryInstance();
 
-            OutputPin writer = gpioFactory.createOutputPin(
+            try (OutputPin writer = gpioFactory.createOutputPin(
                     OutputPinConfigurator
                             .getBuilder()
                             .pin(outputPin)
                             .initialPinLevel(PinLevel.LOW)
-                            .build());
+                            .build())) {
 
-            writer.open();
+                //writer.open();
 
-            for (int i = 0; i < 10; i++) {
-                writer.setPin();
-                Thread.sleep(500);
-                writer.clearPin();
-                Thread.sleep(500);
+                for (int i = 0; i < 10; i++) {
+                    writer.setPin();
+                    Thread.sleep(500);
+                    writer.clearPin();
+                    Thread.sleep(500);
+                }
+
+                // writer.close();
             }
 
-            writer.close();
-        } catch (Exception throwable) {
-            throwable.printStackTrace();
-        } finally {
-            deviceContext.shutdownDevice();
+            // deviceContext.shutDown();
+        } catch (ApplicationException e) {
+            e.printStackTrace();
         }
     }
 }
