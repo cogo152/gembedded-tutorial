@@ -1,4 +1,5 @@
 {
+    "java.configuration.updateBuildConfiguration": "automatic",
     "java.import.maven.enabled": true,
-    "java.configuration.updateBuildConfiguration": "automatic"
+    "java.maven.updateSnapshots": true
 }
