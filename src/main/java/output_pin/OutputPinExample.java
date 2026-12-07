@@ -25,7 +25,7 @@ public class OutputPinExample {
                             .initialPinLevel(PinLevel.LOW)
                             .build())) {
 
-                //writer.open();
+                writer.open();
 
                 for (int i = 0; i < 10; i++) {
                     writer.setPin();
