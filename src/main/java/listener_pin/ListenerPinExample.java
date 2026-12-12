@@ -75,8 +75,8 @@ public class ListenerPinExample {
             try (GPIOFactory gpioFactory = deviceContext.getGPIOFactory()) {
                 gpioFactory.open();
 
-                final var triggerPin = Pin.GPIO_21;
-                final var listenerPin = Pin.GPIO_20;
+                final var triggerPin = Pin.GPIO_26;
+                final var listenerPin = Pin.GPIO_5;
                 final var callBack = new CallBack();
                 try (ListenerPin listener = gpioFactory.createListenerPin(
                         ListenerPinConfigurator

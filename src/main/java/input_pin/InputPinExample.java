@@ -16,8 +16,8 @@ public class InputPinExample {
             try (GPIOFactory gpioFactory = deviceContext.getGPIOFactory()) {
                 gpioFactory.open();
 
-                final var outputPin = Pin.GPIO_21;
-                final var inputPin = Pin.GPIO_20;
+                final var outputPin = Pin.GPIO_26;
+                final var inputPin = Pin.GPIO_5;
 
                 try (InputPin reader = gpioFactory.createInputPin(
                         InputPinConfigurator

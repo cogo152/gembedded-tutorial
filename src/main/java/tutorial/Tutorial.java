@@ -13,7 +13,7 @@ public class Tutorial {
         // InputPinExample.run();
         // ListenerPinExample.run();
         // PWMPinExample.run();
-        I2CExample.run();
+        // I2CExample.run();
     }
 
 }
