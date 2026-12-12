@@ -25,7 +25,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
-        <gembedded.version>1.0.6-SNAPSHOT</gembedded.version>
+        <gembedded.version>1.0.7-SNAPSHOT</gembedded.version>
     </properties>
 
     <dependencies>

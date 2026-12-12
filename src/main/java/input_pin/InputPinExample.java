@@ -1,57 +1,56 @@
-// package input_pin;
+package input_pin;
 
-// import com.comert.gembedded.api.ApplicationContextFactory;
-// import com.comert.gembedded.api.device.DeviceContext;
-// import com.comert.gembedded.api.device.gpio.*;
+import com.comert.gembedded.api.ApplicationContextFactory;
+import com.comert.gembedded.api.device.DeviceConfigurationException;
+import com.comert.gembedded.api.device.DeviceContext;
+import com.comert.gembedded.api.device.DeviceIOException;
+import com.comert.gembedded.api.device.gpio.*;
 
-// public class InputPinExample {
+public class InputPinExample {
 
-//     public static void run() throws InterruptedException {
+    public static void run() {
+        try (DeviceContext deviceContext = ApplicationContextFactory.getDeviceContext()) {
+            deviceContext.open();
+            System.out.println(deviceContext.getDeviceName());
 
-//         DeviceContext deviceContext = ApplicationContextFactory.getDeviceContextInstance();
+            try (GPIOFactory gpioFactory = deviceContext.getGPIOFactory()) {
+                gpioFactory.open();
 
-//         try {
-//             deviceContext.setupDevice();
+                final var outputPin = Pin.GPIO_21;
+                final var inputPin = Pin.GPIO_20;
 
-//             System.out.println(deviceContext.getDeviceName());
+                try (InputPin reader = gpioFactory.createInputPin(
+                        InputPinConfigurator
+                                .getBuilder()
+                                .pin(inputPin)
+                                .pinPullUpDown(PinPullUpDown.NONE)
+                                .build());
+                        OutputPin writer = gpioFactory.createOutputPin(
+                                OutputPinConfigurator
+                                        .getBuilder()
+                                        .pin(outputPin)
+                                        .initialPinLevel(PinLevel.LOW)
+                                        .build())) {
+                    writer.open();
+                    reader.open();
 
-//             final var outputPin = Pin.GPIO_21;
-//             final var inputPin = Pin.GPIO_20;
+                    for (int i = 0; i < 10; i++) {
+                        writer.setPin();
+                        System.out.println(reader.readPin().getText());
+                        Thread.sleep(500);
 
-//             GPIOFactory gpioFactory = deviceContext.getGPIOFactoryInstance();
-
-//             OutputPin writer = gpioFactory.createOutputPin(
-//                     OutputPinConfigurator
-//                             .getBuilder()
-//                             .pin(outputPin)
-//                             .initialPinLevel(PinLevel.LOW)
-//                             .build());
-
-//             InputPin reader = gpioFactory.createInputPin(
-//                     InputPinConfigurator
-//                             .getBuilder()
-//                             .pin(inputPin)
-//                             .pinPullUpDown(PinPullUpDown.NONE)
-//                             .build());
-
-//             writer.open();
-//             reader.open();
-
-//             for (int i = 0; i < 10; i++) {
-//                 writer.setPin();
-//                 System.out.println(reader.readPin().getText());
-//                 Thread.sleep(500);
-//                 writer.clearPin();
-//                 System.out.println(reader.readPin().getText());
-//                 Thread.sleep(500);
-//             }
-
-//             reader.close();
-//             writer.close();
-//         } catch (Exception throwable) {
-//             throwable.printStackTrace();
-//         } finally {
-//             deviceContext.shutdownDevice();
-//         }
-//     }
-// }
+                        writer.clearPin();
+                        System.out.println(reader.readPin().getText());
+                        Thread.sleep(500);
+                    }
+                }
+            }
+        } catch (DeviceConfigurationException e) {
+            e.printStackTrace();
+        } catch (DeviceIOException e) {
+            e.printStackTrace();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
