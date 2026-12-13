@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>gembedded-app</artifactId>
+    <version>1.0.0</version>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <gembedded.version>1.0.0-SNAPSHOT</gembedded.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>cogo152-gproject</id>
+            <url>https://packagecloud.io/cogo152/gproject/maven2</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.comert</groupId>
+                <artifactId>gembedded</artifactId>
+                <version>${gembedded.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- Required API -->
+        <dependency>
+            <groupId>com.comert</groupId>
+            <artifactId>gembedded-api</artifactId>
+        </dependency>
+
+        <!-- Required gembedded provider -->
+        <dependency>
+            <groupId>com.comert</groupId>
+            <artifactId>gembedded-provider</artifactId>
+        </dependency>
+
+        <!-- Remove this dependency if no components are needed -->
+        <dependency>
+            <groupId>com.comert</groupId>
+            <artifactId>gembedded-component</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.15.0</version>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
