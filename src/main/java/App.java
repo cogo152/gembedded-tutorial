@@ -17,7 +17,7 @@ public class App {
             lcd1602.enable();
 
             lcd1602.display("Hello World", 1);
-            lcd1602.display("How are you", 2);
+            lcd1602.display("I am ready", 2);
 
             lcd1602.disable();
 
